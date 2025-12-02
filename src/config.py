@@ -1,3 +1,3 @@
 import pathlib as Path
 
-DATA_DIR = Path('data/raw')
+DATA_DIR = Path.Path('data/raw')

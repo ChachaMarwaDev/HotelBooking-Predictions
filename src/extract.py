@@ -16,16 +16,5 @@ def extract_data(filename: str) -> pd.DataFrame:
 
     df = pd.read_csv(file_path)
 
-    profile = {
-        "num_rows": df.shape[0],
-        "num_columns": df.shape[1],
-        "columns": df.columns.tolist(),
-        "missing_values": df.isnull().sum().to_dict(),
-        'summary_statistics': df.describe(include='all').to_dict()
-    }
-
-    import json
-    with open('profiles/data_profile.json', 'w') as f:
-        json.dump(profile, f, indent=4)
 
     return df
